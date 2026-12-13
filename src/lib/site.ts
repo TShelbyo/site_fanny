@@ -49,7 +49,10 @@ const schema = z.object({
   autrice: z.object({
     nom: z.string(),
     photo: image,
-    bio: z.array(z.string()),
+    titreBio: z.string().optional(),
+    // Acrostiche : liste de strophes, chaque strophe = liste de vers
+    acrostiche: z.array(z.array(z.string())).default([]),
+    bio: z.array(z.string()).default([]),
     reseaux: z.array(z.object({ nom: z.string(), lien: z.string().url() })),
   }),
   abecedaire: z.array(z.object({ mot: z.string(), definition: z.string() })),

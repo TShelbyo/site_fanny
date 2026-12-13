@@ -5,13 +5,23 @@ import SocialLinks from '../components/SocialLinks.astro';
 import { site, img } from '../lib/site';
 
 const { autrice, pages } = site;
+
+// Acrostiche : on met en valeur le nom en tête de strophe, puis l'initiale de chaque vers.
+const decouper = (vers: string, premier: boolean) => {
+  if (premier) {
+    const m = vers.match(/^([^\s,.;:!?]+)(.*)$/);
+    if (m) return { tete: m[1], reste: m[2] };
+  }
+  const [initiale = '', ...reste] = [...vers];
+  return { tete: initiale, reste: reste.join('') };
+};
 ---
 <BaseLayout titre={pages.autrice.titre} description={pages.autrice.description} type="profile">
   <section aria-labelledby="titre-autrice" class="relative mx-auto mt-10 max-w-5xl sm:mt-16">
     <div aria-hidden="true" class="absolute -right-8 -top-8 -z-10 size-44 rounded-full bg-peche/50 blur-sm"></div>
 
-    <div class="bulle grid items-center gap-10 md:grid-cols-[2fr_3fr]">
-      <div class="relative mx-auto w-3/4 max-w-xs md:w-full">
+    <div class="bulle grid items-start gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="relative mx-auto w-3/4 max-w-xs md:sticky md:top-8 md:w-full">
         <div aria-hidden="true" class="absolute -bottom-4 -left-4 -z-10 size-full rounded-full bg-beurre"></div>
         <Image
           src={img(autrice.photo.image)}
@@ -25,8 +35,26 @@ const { autrice, pages } = site;
       </div>
 
       <div>
-        <p class="mb-2 font-display text-lg font-medium text-sapin">{pages.autrice.titre}</p>
-        <h1 id="titre-autrice" class="mb-6 text-4xl font-semibold sm:text-5xl">{autrice.nom}</h1>
+        <p class="mb-2 font-display text-lg font-medium text-sapin">{autrice.titreBio ?? pages.autrice.titre}</p>
+        <h1 id="titre-autrice" class="mb-8 text-4xl font-semibold sm:text-5xl">{autrice.nom}</h1>
+
+        {autrice.acrostiche.length > 0 && (
+          <div class="acrostiche space-y-7">
+            {autrice.acrostiche.map((strophe) => (
+              <p>
+                {strophe.map((vers, i) => {
+                  const { tete, reste } = decouper(vers, i === 0);
+                  return (
+                    <span class="vers block pl-5 -indent-5">
+                      <span class={i === 0 ? 'nom' : 'initiale'}>{tete}</span>{reste}
+                    </span>
+                  );
+                })}
+              </p>
+            ))}
+          </div>
+        )}
+
         {autrice.bio.map((p) => <p class="mb-4">{p}</p>)}
 
         {autrice.reseaux.length > 0 && (
@@ -39,3 +67,27 @@ const { autrice, pages } = site;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* Lettres surlignées, comme au surligneur vert, collées au reste du mot */
+  .acrostiche .initiale,
+  .acrostiche .nom {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-sapin);
+    background: var(--color-menthe);
+    box-decoration-break: clone;
+  }
+  .acrostiche .initiale {
+    padding: 0.05em 0.08em 0.05em 0.3em;
+    border-radius: 999px 0.25em 0.25em 999px;
+  }
+  .acrostiche .nom {
+    padding: 0.05em 0.3em;
+    border-radius: 999px;
+    font-size: 1.1em;
+  }
+  .acrostiche .vers + .vers {
+    margin-top: 0.35rem;
+  }
+</style>

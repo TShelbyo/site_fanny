@@ -45,7 +45,7 @@
     },
     "autrice": {
       "titre": "L'autrice",
-      "description": "Découvrez Fanny Lefebvre Havraise, l'autrice de « Voyage à toi » : son parcours et ses inspirations."
+      "description": "Découvrez Fanny Lefebvre Havraise, l'autrice de « Voyage à toi » : qui elle est, en acrostiche."
     },
     "abecedaire": {
       "titre": "Abécédaire",
@@ -68,10 +68,37 @@
       "image": "autrice.jpg",
       "alt": "Portrait de Fanny Lefebvre Havraise, souriante, dans un jardin."
     },
-    "bio": [
-      "Fanny Lefebvre Havraise a grandi entre une bibliothèque municipale et un potager familial, ce qui explique sans doute beaucoup de choses.",
-      "Après quinze ans à écrire pour les autres, elle publie avec « Voyage à toi » son premier roman, en autoédition, pour garder la main sur chaque page, de la couverture au dernier mot."
+    "titreBio": "Qui suis-je ?",
+    "acrostiche": [
+      [
+        "Fanny,",
+        "Amoureuse des arts et des lettres,",
+        "Nouvellement conteuse,",
+        "Naturellement ouvreuse et passeuse de textes",
+        "Y compris, et sans querelle, les Anciens et les Modernes, les longs et les courts, les drôles et les sérieux…"
+      ],
+      [
+        "Lefebvre, mais aussi Quessandier, mais surtout Fanny.",
+        "Enseignante de français, quel merveilleux métier, on y voit toutes les couleurs de la vie à chaque journée partagée.",
+        "Femme, libre, quoi qu’il m’en coûte.",
+        "Émerveillée de tout temps par le Visible et plus récemment par l’Invisible.",
+        "Bluffée par les signes des âmes aimantes guidant mon écriture.",
+        "Vivante, vibrante, quelle chance à savourer.",
+        "Responsable de qui je suis, de ce que je choisis.",
+        "En mouvement, à l’intérieur et à l’extérieur de moi."
+      ],
+      [
+        "Havraise, mais aussi Normande, Française, Européenne, Terrienne : commune.",
+        "Animée par la beauté de Dame Nature.",
+        "Voyageuse admirative de toutes les diversités humaines et naturelles.",
+        "Rêveuse éveillée,",
+        "Apaisée depuis que je m’autorise ma créativité.",
+        "Indépendante et intuitive, de plus en plus. Mais pas encore assez.",
+        "Sensible, beaucoup. Pour toujours je l’espère.",
+        "Écrivaine, maintenant. Grâce à vous. Merci."
+      ]
     ],
+    "bio": [],
     "reseaux": []
   },
 
